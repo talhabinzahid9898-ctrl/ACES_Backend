@@ -136,7 +136,7 @@ const teamRoutes = require("./Routes/teamRoutes");
 const blogRoutes = require("./Routes/blogRoutes");
 const dashboardRoutes = require("./Routes/dashboardRoutes");
 const projectRoutes = require("./Routes/projectRoutes");
-
+const contactRoutes = require("./Routes/contactRoutes");
 
 
 // ==========================================
@@ -179,6 +179,8 @@ app.use("/api/blogs", blogRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 
 app.use("/api/project", projectRoutes);
+
+app.use("/api/contact", contactRoutes);
 
 app.get(
     "/api/auth/me",
