@@ -172,15 +172,11 @@ const updateService = async (req, res) => {
             status || "Published"
         );
 
+        console.log("result:", result);
 
-        if (result.rowsAffected[0] === 0) {
-
-            return res.status(404).json({
-                success: false,
-                message: "Service not found"
-            });
-        }
-
+       if (result === 0) {
+    return res.status(404).json({ success: false, message: "Service not found" });
+}
 
         const service = await Service.getServiceById(id);
 
@@ -225,13 +221,9 @@ const deleteService = async (req, res) => {
         const result = await Service.deleteService(id);
 
 
-        if (result.rowsAffected[0] === 0) {
-
-            return res.status(404).json({
-                success: false,
-                message: "Service not found"
-            });
-        }
+     if (result === 0) {
+    return res.status(404).json({ success: false, message: "Service not found" });
+}
 
 
         res.status(200).json({
