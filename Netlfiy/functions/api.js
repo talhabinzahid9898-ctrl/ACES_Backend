@@ -17,21 +17,3 @@ module.exports.handler = async (event, context) => {
 
     return run(event, context);
 };
-
-module.exports.handler = async () => {
-    const names = ["DB_HOST", "DB_PORT", "DB_USER", "DB_PASSWORD", "DB_DATABASE"];
-    const result = {};
-
-    names.forEach(name => {
-        result[name] = process.env[name] ? "set" : "MISSING";
-    });
-
-    const host = process.env.DB_HOST || "";
-    result.hostLooksLocal = /localhost|127\.0\.0\.1/.test(host);
-
-    return {
-        statusCode: 200,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(result)
-    };
-};
